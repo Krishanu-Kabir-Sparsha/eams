@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Employee Application (for testing) -->
+        <record id="demo_employee_application_1" model="eams.employee.application">
+            <field name="application_type_id" ref="app_type_employment_cert"/>
+            <field name="employee_id" ref="hr.employee_admin"/>
+            <field name="subject">Demo Employment Certificate</field>
+            <field name="description">Demo application for employment certificate.</field>
+            <field name="priority">0</field>
+            <field name="state">draft</field>
+        </record>
+    </data>
+</odoo>

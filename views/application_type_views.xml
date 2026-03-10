@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Application Type List View -->
+        <record id="view_application_type_tree" model="ir.ui.view">
+            <field name="name">eams.application.type.tree</field>
+            <field name="model">eams.application.type</field>
+            <field name="arch" type="xml">
+                <list string="Application Types">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="category"/>
+                    <field name="is_paid"/>
+                    <field name="fee_amount"/>
+                    <field name="sla_days"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Application Type Form View -->
+        <record id="view_application_type_form" model="ir.ui.view">
+            <field name="name">eams.application.type.form</field>
+            <field name="model">eams.application.type</field>
+            <field name="arch" type="xml">
+                <form string="Application Type">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="description"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Payment">
+                            <field name="is_paid"/>
+                            <field name="fee_amount"/>
+                            <field name="fee_currency_id"/>
+                            <field name="payment_required"/>
+                        </group>
+                        <group string="Workflow">
+                            <field name="require_manager_approval"/>
+                            <field name="require_hr_approval"/>
+                            <field name="require_dept_head_approval"/>
+                            <field name="require_legal_approval"/>
+                            <field name="require_accounts_approval"/>
+                        </group>
+                        <group string="SLA and Priority">
+                            <field name="sla_days"/>
+                            <field name="priority"/>
+                        </group>
+                        <group string="Document Template">
+                            <field name="document_template_id"/>
+                        </group>
+                        <group string="Fields">
+                            <field name="require_start_date"/>
+                            <field name="require_end_date"/>
+                            <field name="require_amount"/>
+                            <field name="require_reason"/>
+                            <field name="allow_attachments"/>
+                        </group>
+                        <group string="Security">
+                            <field name="is_confidential"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="application_count" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Application Type Action -->
+        <record id="action_application_type" model="ir.actions.act_window">
+            <field name="name">Application Types</field>
+            <field name="res_model">eams.application.type</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create and configure application types for employee requests.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

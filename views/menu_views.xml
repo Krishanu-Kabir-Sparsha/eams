@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Main Menu -->
+    <menuitem id="menu_eams_root" 
+              name="EAMS" 
+              web_icon="eams,static/description/icon.png" 
+              sequence="45"/>
+    
+    <!-- My Applications -->
+    <menuitem id="menu_eams_my_applications" 
+              name="My Applications" 
+              parent="menu_eams_root" 
+              sequence="10"/>
+    
+    <menuitem id="menu_employee_applications" 
+              name="Applications" 
+              parent="menu_eams_my_applications" 
+              action="action_employee_application" 
+              sequence="10"/>
+    
+    <!-- Approvals (for managers and authorities) -->
+    <menuitem id="menu_eams_approvals" 
+              name="Approvals" 
+              parent="menu_eams_root" 
+              groups="group_eams_manager,group_eams_hr,group_eams_admin" 
+              sequence="20"/>
+    
+    <menuitem id="menu_pending_approvals" 
+              name="Pending Approvals" 
+              parent="menu_eams_approvals" 
+              action="action_pending_approvals" 
+              sequence="10"/>
+    
+    <menuitem id="menu_all_applications" 
+              name="All Applications" 
+              parent="menu_eams_approvals" 
+              action="action_employee_application" 
+              groups="group_eams_hr,group_eams_admin" 
+              sequence="20"/>
+    
+    <!-- Reporting -->
+    <menuitem id="menu_eams_reporting" 
+              name="Reporting" 
+              parent="menu_eams_root" 
+              groups="group_eams_hr,group_eams_admin" 
+              sequence="30"/>
+    
+    <!-- Configuration -->
+    <menuitem id="menu_eams_configuration" 
+              name="Configuration" 
+              parent="menu_eams_root" 
+              groups="group_eams_admin" 
+              sequence="100"/>
+    
+    <menuitem id="menu_application_types" 
+              name="Application Types" 
+              parent="menu_eams_configuration" 
+              action="action_application_type" 
+              sequence="10"/>
+    
+</odoo>

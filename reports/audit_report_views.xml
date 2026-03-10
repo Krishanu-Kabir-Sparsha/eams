@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Audit Report Placeholder (for future QWeb report) -->
+        <record id="view_audit_report_tree" model="ir.ui.view">
+            <field name="name">eams.audit.report.tree</field>
+            <field name="model">eams.application.audit.log</field>
+            <field name="arch" type="xml">
+                <list string="Audit Logs">
+                    <field name="action_date"/>
+                    <field name="user_id"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="old_value"/>
+                    <field name="new_value"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

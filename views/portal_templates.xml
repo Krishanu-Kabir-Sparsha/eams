@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <template id="portal_my_home_menu_eams" name="Portal layout : EAMS menu entries" 
+              inherit_id="portal.portal_breadcrumbs" priority="45">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'applications'" 
+                t-attf-class="breadcrumb-item #{'active ' if not application else ''}">
+                <a t-if="application" t-attf-href="/my/applications?{{ keep_query() }}">Applications</a>
+                <t t-else="">Applications</t>
+            </li>
+            <li t-if="application" class="breadcrumb-item active">
+                <t t-esc="application.application_number"/>
+            </li>
+        </xpath>
+    </template>
+    
+    <template id="portal_my_home_eams" name="My Portal : EAMS entries" 
+              inherit_id="portal.portal_my_home" priority="45">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="application_count" t-value="len(applications) if applications else 0"/>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/eams/static/description/icon.png'"/>
+                <t t-set="title">Applications</t>
+                <t t-set="url" t-value="'/my/applications'"/>
+                <t t-set="placeholder_count" t-value="'application_count'"/>
+            </t>
+        </xpath>
+    </template>
+    
+</odoo>

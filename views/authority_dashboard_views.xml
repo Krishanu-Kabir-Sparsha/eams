@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Authority Dashboard Placeholder (for future analytics) -->
+        <record id="view_authority_dashboard" model="ir.ui.view">
+            <field name="name">eams.authority.dashboard</field>
+            <field name="model">eams.employee.application</field>
+            <field name="arch" type="xml">
+                <kanban string="Authority Dashboard">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <h3>Authority Dashboard</h3>
+                                <p>Summary and analytics coming soon.</p>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+    </data>
+</odoo>

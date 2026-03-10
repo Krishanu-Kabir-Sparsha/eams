@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Approval Line Tree View -->
+        <record id="view_application_approval_line_tree" model="ir.ui.view">
+            <field name="name">eams.application.approval.line.tree</field>
+            <field name="model">eams.application.approval.line</field>
+            <field name="arch" type="xml">
+                <list string="Approval Lines">
+                    <field name="sequence"/>
+                    <field name="role"/>
+                    <field name="approver_id"/>
+                    <field name="state"/>
+                    <field name="action_date"/>
+                    <field name="remarks"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Approval Line Form View -->
+        <record id="view_application_approval_line_form" model="ir.ui.view">
+            <field name="name">eams.application.approval.line.form</field>
+            <field name="model">eams.application.approval.line</field>
+            <field name="arch" type="xml">
+                <form string="Approval Line">
+                    <sheet>
+                        <group>
+                            <field name="application_id"/>
+                            <field name="sequence"/>
+                            <field name="role"/>
+                            <field name="approver_id"/>
+                            <field name="state"/>
+                            <field name="action_date"/>
+                            <field name="remarks"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Approval Line Action -->
+        <record id="action_application_approval_line" model="ir.actions.act_window">
+            <field name="name">Approval Lines</field>
+            <field name="res_model">eams.application.approval.line</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>
